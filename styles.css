@@ -1,0 +1,143 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: radial-gradient(circle, #1a1a1a, #000);
+    overflow: hidden;
+}
+
+
+    .orbit-text {
+      position:absolute ;
+      top:-50%;
+      left:5%;
+      font-size: 2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffcc, #ffcc00, #ff00cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: glow 2s infinite alternate, orbit 6s linear infinite;
+      text-align: center;
+    }
+
+    @keyframes glow {
+    from{
+      opacity:0;  
+    }
+    to{
+        opacity:1
+    }
+      }
+
+.atom {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    animation: float 6s ease-in-out infinite;
+    
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #fff, #ffcc00);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px #ffcc00, 0 0 40px #ffcc00, 0 0 60px #ffcc00;
+    animation: pulse 2s infinite alternate ease-in-out;
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: orbitAnimation linear infinite;
+    transition: all 0.5s ease;
+}
+
+.planet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    animation: planetGlow 2s infinite alternate ease-in-out;
+    transition: all 0.5s ease;
+}
+
+.orbit1 { width: 100px; height: 100px; border-color: #ff0066; animation-duration: 8s; }
+.orbit2 { width: 140px; height: 140px; border-color: #00ffcc; animation-duration: 10s; }
+.orbit3 { width: 180px; height: 180px; border-color: #ffcc00; animation-duration: 12s; }
+.orbit4 { width: 220px; height: 220px; border-color: #00ff66; animation-duration: 14s; }
+.orbit5 { width: 260px; height: 260px; border-color: #cc00ff; animation-duration: 16s; }
+.orbit6 { width: 300px; height: 300px; border-color: #00ccff; animation-duration: 18s; }
+.orbit7 { width: 340px; height: 340px; border-color: #ff6600; animation-duration: 20s; }
+.orbit8 { width: 380px; height: 380px; border-color: #66ff00; animation-duration: 22s; }
+
+.planet1 { background: #ff0066; }
+.planet2 { background: #00ffcc; }
+.planet3 { background: #ffcc00; }
+.planet4 { background: #00ff66; }
+.planet5 { background: #cc00ff; }
+.planet6 { background: #00ccff; }
+.planet7 { background: #ff6600; }
+.planet8 { background: #66ff00; }
+
+.orbit:hover {
+    border-width: 4px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.planet:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 255, 255, 0.8);
+}
+
+.orbit:active {
+    animation-play-state: paused;
+    border-color: #fff;
+}
+
+.planet:active {
+    animation: explode 0.5s ease-in-out forwards;
+}
+
+@keyframes orbitAnimation {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    100% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes planetGlow {
+    0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+    100% { box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 255, 255, 0.8); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes explode {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}

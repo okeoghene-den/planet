@@ -1,0 +1,1 @@
+alert("click on screen to pause the rotation");

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit animation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="atom">
+   
+<div class="orbit-text">Orbit     Animation</div>
+        <div class="nucleus" id="nucleus"></div>
+        <div class="orbit orbit1"><div class="planet planet1"></div></div>
+        <div class="orbit orbit2"><div class="planet planet2"></div></div>
+        <div class="orbit orbit3"><div class="planet planet3"></div></div>
+        <div class="orbit orbit4"><div class="planet planet4"></div></div>
+        <div class="orbit orbit5"><div class="planet planet5"></div></div>
+        <div class="orbit orbit6"><div class="planet planet6"></div></div>
+        <div class="orbit orbit7"><div class="planet planet7"></div></div>
+        <div class="orbit orbit8"><div class="planet planet8"></div></div>
+    </div>
+
+    <script>
+        const nucleus = document.getElementById('nucleus');
+        const orbits = document.querySelectorAll('.orbit');
+        let animationsPaused = false;
+
+        nucleus.addEventListener('click', toggleAnimations);
+        document.body.addEventListener('click', toggleAnimations);
+
+        function toggleAnimations(event) {
+            if (event.target === nucleus || event.target === document.body) {
+                animationsPaused = !animationsPaused;
+                orbits.forEach(orbit => {
+                    if (animationsPaused) {
+                        orbit.style.animationPlayState = 'paused';
+                    } else {
+                        orbit.style.animationPlayState = 'running';
+                    }
+                });
+            }
+        }
+    </script>
+    <script src="index.js"></script>
+</body>
+</html>
